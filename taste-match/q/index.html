@@ -30,7 +30,8 @@
     <div class="muted">Your quiz code</div>
     <div class="code" id="code">······</div>
     <p id="open-wrap"><a class="pill" id="open" href="#">Open in Taste Match</a></p>
-    <p id="get-wrap" class="muted">Don&rsquo;t have the app yet? <a id="play" href="https://play.google.com/store/apps/details?id=com.algosmiths.tastematch">Get it on Google Play</a>, then paste the code on the home screen. On an iPhone? Android first, iOS soon.</p>
+    <p id="web-wrap"><a class="pill" id="web" href="#">Answer in your browser</a></p>
+    <p id="get-wrap" class="muted">No install needed to answer. Want to make your own quiz? <a id="play" href="https://play.google.com/store/apps/details?id=com.algosmiths.tastematch">Get the Android app</a>.</p>
   </div>
 
   <footer><a href="../">About Taste Match</a> · <a href="../privacy/">Privacy policy</a></footer>
@@ -44,11 +45,12 @@
   document.getElementById('play').href = play;
   var android = /android/i.test(navigator.userAgent);
   var open = document.getElementById('open');
+  document.getElementById('web').href = '../play/?c=' + code;
   if (code && android) {
-    open.href = 'intent://q/' + code + '#Intent;scheme=tastematch;package=com.algosmiths.tastematch;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    open.href = 'intent://q/' + code + '#Intent;scheme=tastematch;package=com.algosmiths.tastematch;S.browser_fallback_url=' + encodeURIComponent('../play/?c=' + code) + ';end';
   } else {
-    open.href = play;
-    if (!android) open.textContent = 'Get Taste Match for Android';
+    // Not Android: the browser is the only way to answer, so hide the app button.
+    document.getElementById('open-wrap').style.display = 'none';
   }
 </script>
 </body>

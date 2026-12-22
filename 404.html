@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Taste Match</title>
+<script>
+// GitHub Pages has no SPA fallback. A reloaded in-app route under /play/ carries the quiz code in its path;
+// send it back to the page entry with ?c=. Anything else goes to the apps index.
+var m = /\/taste-match\/play\/(?:q|take)\/([A-Z2-9]{6})/i.exec(location.pathname);
+location.replace(m ? '/apps-site/taste-match/play/?c=' + m[1].toUpperCase() : '/apps-site/');
+</script>
